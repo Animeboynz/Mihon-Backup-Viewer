@@ -53,6 +53,7 @@ message BackupExtensionStore {
   optional string contactDiscord = 6;
   optional bool isLegacy = 7;
   optional string extensionListUrl = 8;
+  optional string iconUrl = 9;
 }
 
 // BackupHistory.kt
