@@ -20,6 +20,9 @@ message Backup {
   repeated BackupExtensionStore backupExtensionStores = 106;
   repeated BackupSavedSearch backupSavedSearches = 600;
   repeated BackupFeed backupFeeds = 601;
+  repeated BackupSourceCategory backupSourceCategories = 602;
+  repeated BackupDeletedItem deletions = 11000;
+  repeated BackupSyncItem items = 11001;
 }
 
 // BackupCategory.kt
@@ -50,6 +53,14 @@ message BackupChapter {
   repeated bytes memo = 13;
 }
 
+// BackupDeletedItem.kt
+message BackupDeletedItem {
+  optional string kind = 1;
+  optional string key = 2;
+  optional int64 seq = 3;
+  optional int64 actionTimeSeconds = 4;
+}
+
 // BackupExtensionStore.kt
 message BackupExtensionStore {
   optional string indexUrl = 1;
@@ -60,6 +71,7 @@ message BackupExtensionStore {
   optional string contactDiscord = 6;
   optional bool isLegacy = 7;
   optional string extensionListUrl = 8;
+  optional string iconUrl = 9;
 }
 
 // BackupFeed.kt
@@ -182,6 +194,31 @@ message BackupSavedSearch {
 message BackupSource {
   optional string name = 1;
   optional int64 sourceId = 2;
+}
+
+// BackupSourceCategory.kt
+message BackupSourceCategory {
+  optional int64 id = 1;
+  optional string name = 2;
+  optional int64 order = 3;
+  repeated int64 sourceIds = 4;
+  optional int64 version = 601;
+  optional int64 uid = 602;
+  optional int64 lastModifiedAt = 603;
+}
+
+// BackupSourceCategoryOrder.kt
+message BackupSourceCategoryOrder {
+  repeated int64 uids = 1;
+}
+
+// BackupSyncItem.kt
+message BackupSyncItem {
+  optional string kind = 1;
+  optional string key = 2;
+  optional int64 version = 3;
+  optional int64 modifiedAt = 4;
+  repeated bytes payload = 5;
 }
 
 // BackupTracking.kt
