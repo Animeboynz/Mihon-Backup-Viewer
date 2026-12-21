@@ -151,6 +151,7 @@ message BackupMergeSettings {
   optional int32 chapterSortMode = 1;
   optional string infoMangaUrl = 2;
   optional int64 infoMangaSourceId = 3;
+  optional bool copyReadState = 4;
 }
 
 // BackupPreference.kt
@@ -188,6 +189,7 @@ message BackupSavedSearch {
   optional string query = 2;
   optional string filterList = 3;
   optional int64 source = 4;
+  optional int64 order = 5;
 }
 
 // BackupSource.kt

@@ -41,6 +41,18 @@ message BackupChapter {
   optional float chapterNumber = 9;
   optional int64 sourceOrder = 10;
   repeated bytes memo = 13;
+  optional string volume = 14;
+  optional string number = 15;
+  repeated string scanlators = 16;
+  optional string language = 17;
+  optional int32 contentAccess = 18;
+  optional string note = 19;
+  optional int64 unlockAt = 20;
+  optional string thumbnailUrl = 21;
+  optional Double thumbnailAspectRatio = 22;
+  optional int64 views = 23;
+  optional int64 likes = 24;
+  optional bool hasMusic = 25;
 }
 
 // BackupExtensionStore.kt
@@ -54,6 +66,19 @@ message BackupExtensionStore {
   optional bool isLegacy = 7;
   optional string extensionListUrl = 8;
   optional string iconUrl = 9;
+}
+
+// BackupExternalLink.kt
+message BackupExternalLink {
+  required string label = 1;
+  required string url = 2;
+  optional string language = 3;
+}
+
+// BackupExtraInfo.kt
+message BackupExtraInfo {
+  required string label = 1;
+  required string value = 2;
 }
 
 // BackupHistory.kt
@@ -90,6 +115,20 @@ message BackupManga {
   optional bool initialized = 111;
   repeated bytes memo = 112;
   optional int64 nextUpdate = 113;
+  repeated string altTitles = 114;
+  optional string banner = 115;
+  optional string language = 116;
+  optional int32 contentRating = 117;
+  optional int32 score = 118;
+  optional int32 readingMode = 119;
+  optional int32 votes = 120;
+  optional string originalLanguage = 121;
+  repeated BackupExternalLink externalLinks = 122;
+  required Map trackers = 123;
+  optional int64 views = 124;
+  optional int64 likes = 125;
+  optional int64 followers = 126;
+  repeated BackupExtraInfo extraInfo = 127;
 }
 
 // BackupPreference.kt
@@ -131,6 +170,7 @@ message StringSetPreferenceValue {
 message BackupSource {
   optional string name = 1;
   required int64 sourceId = 2;
+  optional string language = 3;
 }
 
 // BackupTracking.kt
