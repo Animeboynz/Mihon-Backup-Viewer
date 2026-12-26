@@ -810,9 +810,9 @@ document.addEventListener('click', event => {
 // Fetch repo from saved settings
 function getRepoFromSettings() {
   // New dedicated Extension Repo / Store Message
-  const repoMsg = window.data.backupExtensionRepo;
+  const repoMsg = window.data.backupExtensionStores;
   // Legacy Preferences-based string array
-  if (repoMsg) return repoMsg.map(r => r.baseUrl);
+  if (repoMsg) return repoMsg.map(r => r.indexUrl);
   const repoPref = window.data.backupPreferences?.find(s => s.key == 'extension_repos');
   if (!repoPref) return false;
   const newList = [];
@@ -853,7 +853,7 @@ function getRepoIndex() {
         .then(store =>
           store.extensionList?.extensions?.forEach(ext => {
             ext.sources.forEach(src => {
-              if (usedSources.includes(src.id))
+              if (usedSources?.includes(src.id))
                 sources.push({
                   name: src.name,
                   lang: src.language,
@@ -864,7 +864,7 @@ function getRepoIndex() {
             });
           })
         )
-        .catch(e => alert(`Error reading Store Index Protobuf to JSON. ${e}`));
+        .catch(e => alert(`Error reading Store Index Protobuf to JSON.\n${repoUrl}\n${e}`));
     } else {
       // Legacy extension repo index
       // fetch(`../index.min.json`)
