@@ -10,6 +10,11 @@ message PreferenceValue {
   required bytes truevalue = 2;
 }
 
+message StringMap {
+  required string key = 1;
+  required string value = 2;
+}
+
 // Backup.kt
 message Backup {
   repeated BackupManga backupManga = 1;
@@ -49,7 +54,7 @@ message BackupChapter {
   optional string note = 19;
   optional int64 unlockAt = 20;
   optional string thumbnailUrl = 21;
-  optional Double thumbnailAspectRatio = 22;
+  optional double thumbnailAspectRatio = 22;
   optional int64 views = 23;
   optional int64 likes = 24;
   optional bool hasMusic = 25;
@@ -114,7 +119,6 @@ message BackupManga {
   optional string notes = 110;
   optional bool initialized = 111;
   repeated bytes memo = 112;
-  optional int64 nextUpdate = 113;
   repeated string altTitles = 114;
   optional string banner = 115;
   optional string language = 116;
@@ -124,11 +128,12 @@ message BackupManga {
   optional int32 votes = 120;
   optional string originalLanguage = 121;
   repeated BackupExternalLink externalLinks = 122;
-  required Map trackers = 123;
+  optional StringMap trackers = 123;
   optional int64 views = 124;
   optional int64 likes = 125;
   optional int64 followers = 126;
   repeated BackupExtraInfo extraInfo = 127;
+  optional string nextUpdate = 128;
 }
 
 // BackupPreference.kt
@@ -188,4 +193,6 @@ message BackupTracking {
   optional int64 finishedReadingDate = 11;
   optional bool private = 12;
   optional int64 mediaId = 100;
+  optional string startDate = 101;
+  optional string finishDate = 102;
 }

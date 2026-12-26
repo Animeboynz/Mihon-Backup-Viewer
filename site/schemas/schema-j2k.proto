@@ -10,6 +10,11 @@ message PreferenceValue {
   required bytes truevalue = 2;
 }
 
+message StringMap {
+  required string key = 1;
+  required string value = 2;
+}
+
 // Backup.kt
 message Backup {
   repeated BackupManga backupManga = 1;

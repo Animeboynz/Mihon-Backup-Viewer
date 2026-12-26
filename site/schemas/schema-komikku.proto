@@ -10,6 +10,11 @@ message PreferenceValue {
   required bytes truevalue = 2;
 }
 
+message StringMap {
+  required string key = 1;
+  required string value = 2;
+}
+
 // Backup.kt
 message Backup {
   repeated BackupManga backupManga = 1;
@@ -48,6 +53,7 @@ message BackupChapter {
   repeated bytes memo = 13;
 }
 
+// BackupDiscordAccounts.kt
 // BackupExtensionStore.kt
 message BackupExtensionStore {
   required string indexUrl = 1;
